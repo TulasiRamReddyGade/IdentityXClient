@@ -1,0 +1,26 @@
+.admin-dashboard {
+  margin: 2px 25px;
+}
+
+.app-card {
+  width: 100%;
+  height: 100%;
+}
+
+mat-grid-tile {
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  background: #f5f7fb;
+  border-radius: 8px;
+}
+
+.grid-list-div {
+  display: flex;
+  flex-direction: column;
+}
+
+.transparent-card {
+  background: transparent;
+  box-shadow: none;
+}

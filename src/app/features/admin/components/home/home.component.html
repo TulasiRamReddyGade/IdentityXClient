@@ -1,0 +1,52 @@
+<section class="admin-dashboard">
+  <h3>
+    Welcome to IdentityX Admin Portal - {{ authStateString.name | shorten : 6 }}
+  </h3>
+  <mat-grid-list cols="4" rowHeight="2:1" gutterSize="6px">
+    <span *ngFor="let card of cards">
+      <mat-grid-tile
+        ><app-card [content]="card" class="app-card"></app-card
+      ></mat-grid-tile>
+    </span>
+  </mat-grid-list>
+
+  <mat-grid-list cols="3" gutterSize="6px" rowHeight="1:1">
+    <mat-grid-tile>
+      <div class="grid-list-div">
+        <h3>Login Activity</h3>
+        <canvas
+          baseChart
+          [data]="loginActivityData"
+          [type]="'line'"
+        ></canvas></div
+    ></mat-grid-tile>
+    <mat-grid-tile>
+      <div class="grid-list-div">
+        <h3>User Role Distribution</h3>
+        <canvas baseChart [data]="userRoleData" [type]="'pie'"></canvas></div
+    ></mat-grid-tile>
+    <mat-grid-tile>
+      <div class="grid-list-div">
+        <h3>Top Applications by Users</h3>
+        <canvas
+          baseChart
+          [data]="topApplicationsData"
+          [type]="'bar'"
+        ></canvas></div
+    ></mat-grid-tile>
+  </mat-grid-list>
+
+  <mat-card class="transparent-card">
+    <mat-card-title>Recent Activity</mat-card-title>
+    <mat-list>
+      <mat-list-item *ngFor="let activity of recentActivities">
+        <div>
+          <strong>{{ activity.user }}</strong> — {{ activity.details }}
+          <div class="timestamp">
+            {{ activity.timestamp | date : "short" }}
+          </div>
+        </div>
+      </mat-list-item>
+    </mat-list>
+  </mat-card>
+</section>

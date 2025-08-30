@@ -1,0 +1,23 @@
+.signup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signup-div {
+  width: 30%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  align-items: center;
+}
+
+.button-signup {
+  width: max-content;
+}

@@ -1,0 +1,39 @@
+<mat-sidenav class="example-sidenav" [opened]="hideSideNav">
+  <mat-nav-list>
+    <a
+      mat-list-item
+      [routerLink]="['/admin', 'home']"
+      routerLinkActive="active-link"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Dashboard
+    </a>
+
+    <a
+      mat-list-item
+      [routerLink]="['/admin', 'applications']"
+      routerLinkActive="active-link"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Applications
+    </a>
+
+    <a
+      mat-list-item
+      [routerLink]="['/admin', 'roles']"
+      routerLinkActive="active-link"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Roles
+    </a>
+
+    <a
+      mat-list-item
+      [routerLink]="['/admin', 'users']"
+      routerLinkActive="active-link"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Users
+    </a>
+  </mat-nav-list>
+</mat-sidenav>

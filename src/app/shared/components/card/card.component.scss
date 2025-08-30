@@ -1,0 +1,18 @@
+.header-center {
+  display: flex;
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+  height: 150px; /* Give some height for vertical centering */
+  text-align: center;
+}
+
+.title-wrapper {
+  display: flex;
+  flex-direction: column; /* Stack image, title, subtitle vertically */
+  align-items: center; /* Center horizontally */
+}
+
+.title-wrapper img {
+  max-height: 64px; /* Adjust size as needed */
+  margin-bottom: 8px;
+}

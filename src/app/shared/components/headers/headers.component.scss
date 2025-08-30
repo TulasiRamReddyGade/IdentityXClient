@@ -1,0 +1,37 @@
+.navbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+mat-toolbar {
+  width: 98%;
+  position: relative;
+  top: auto;
+}
+
+.example-spacer {
+  flex: 1 1 auto;
+}
+
+.buttongroup {
+  width: max-content;
+  display: flex;
+  align-items: center;
+}
+
+.menuButton {
+  margin-right: 15px;
+}
+
+.menuButton:hover {
+  cursor: pointer;
+}
+
+.navlist {
+  display: flex;
+  width: 40%;
+  align-items: center;
+  justify-content: center;
+}

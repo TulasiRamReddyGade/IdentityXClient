@@ -1,0 +1,32 @@
+<p>signup works!</p>
+<section class="signup">
+  <div class="signup-div">
+    <form
+      class="signup-form"
+      [formGroup]="signupFormGroup"
+      (submit)="signupFormSubmitHandler()"
+    >
+      <mat-form-field>
+        <mat-label>PersonName</mat-label>
+        <input matInput type="text" formControlName="name" />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email" />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Password</mat-label>
+        <input matInput type="password" formControlName="password" />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Confirm Password</mat-label>
+        <input matInput type="password" formControlName="confirmPassword" />
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Mobile Number</mat-label>
+        <input matInput type="text" formControlName="mobileNumber" />
+      </mat-form-field>
+      <button mat-flat-button class="button-login">Signup</button>
+    </form>
+  </div>
+</section>

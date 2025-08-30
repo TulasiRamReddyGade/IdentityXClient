@@ -1,0 +1,24 @@
+<mat-card class="example-card" appearance="outlined">
+  <mat-card-header *ngIf="!displayContent.hideCardHeader" class="header-center">
+    <mat-card-title-group
+      *ngIf="!displayContent.hideCardTitleGroup"
+      class="title-wrapper"
+    >
+      <mat-card-title *ngIf="!displayContent.hideCardTitle">{{
+        displayContent.cardTitleContent
+      }}</mat-card-title>
+      <mat-card-subtitle *ngIf="!displayContent.hideCardSubtitle">{{
+        displayContent.cardSubtitle
+      }}</mat-card-subtitle>
+      <img
+        mat-card-md-image
+        [src]="displayContent.cardImageSrc"
+        [alt]="displayContent.cardImageAlt"
+        *ngIf="!displayContent.hideCardImage"
+      />
+    </mat-card-title-group>
+  </mat-card-header>
+  <mat-card-content *ngIf="!displayContent.hideCardContent"
+    >{{ displayContent.cardContent }}
+  </mat-card-content>
+</mat-card>
