@@ -8,11 +8,14 @@ import { AdminComponent } from './features/admin/components/admin/admin.componen
 import { ApplicationsComponent } from './features/admin/components/applications/applications.component';
 import { UsersComponent } from './features/admin/components/users/users.component';
 import { RolesComponent } from './features/admin/components/roles/roles.component';
+import { ApplicationstableComponent } from './features/admin/components/applicationstable/applicationstable.component';
+import { EditapplicationComponent } from './features/admin/components/editapplication/editapplication.component';
+import { OnboardapplicationComponent } from './features/admin/components/onboardapplication/onboardapplication.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'signup', component: SignupComponent },
-  { path: '', redirectTo: '/login', pathMatch: 'full' },
+  { path: '', redirectTo: '/admin', pathMatch: 'full' },
   {
     path: 'admin',
     component: AdminComponent,
@@ -30,6 +33,20 @@ export const routes: Routes = [
       {
         path: 'applications',
         component: ApplicationsComponent,
+        children: [
+          {
+            path: 'edit/:id',
+            component: EditapplicationComponent,
+          },
+          {
+            path: '',
+            component: ApplicationstableComponent,
+          },
+          {
+            path: 'onboard',
+            component: OnboardapplicationComponent,
+          },
+        ],
       },
       {
         path: 'users',

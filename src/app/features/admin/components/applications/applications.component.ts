@@ -14,16 +14,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterModule } from '@angular/router';
 import { Store } from '@ngrx/store';
-import { applicationsSelector } from '../../../../store/selectors/applicationsdata.reducer';
+import { applicationsSelector } from '../../../../store/selectors/applicationsdata.selectors';
 import { ApplicationDataState } from '../../../../store/app.state';
 import { Subscription } from 'rxjs';
+import { BrowserModule } from '@angular/platform-browser';
 
-export interface UserData {
-  id: string;
-  name: string;
-  progress: string;
-  fruit: string;
-}
 @Component({
   selector: 'app-applications',
   imports: [
@@ -45,9 +40,10 @@ export class ApplicationsComponent implements AfterViewInit, OnInit, OnDestroy {
   applications: ApplicationDataState[] = [];
 
   displayedColumns: string[] = [
-    'Application Id',
-    'Application Name',
-    'Application Active',
+    'applicationId',
+    'applicationNormalizedName',
+    'applicationActive',
+    'actions',
   ];
   dataSource!: MatTableDataSource<ApplicationDataState>;
 
@@ -67,11 +63,14 @@ export class ApplicationsComponent implements AfterViewInit, OnInit, OnDestroy {
       .select(applicationsSelector)
       .subscribe((x) => {
         this.applications = x;
-        console.log(x);
+        // console.log(x);
         this.dataSource.data = x;
       });
-    this.dataSource.paginator = this.paginator;
-    this.dataSource.sort = this.sort;
+    setTimeout(() => {
+      this.dataSource.paginator = this.paginator;
+      this.dataSource.sort = this.sort;
+    });
+
     this.subscriptions.push(applicationSelectorSub);
     // console.log(this.applications);
   }

@@ -15,7 +15,11 @@ import { AuthState } from '../../../../store/app.state';
 import { Store } from '@ngrx/store';
 import { setAuthAction } from '../../../../store/actions/auth.actions';
 import { Route, Router } from '@angular/router';
-import { setUserLoggedInAction } from '../../../../store/actions/app.action';
+import {
+  setSnackBarContentAction,
+  setUserLoggedInAction,
+} from '../../../../store/actions/app.action';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-login',
@@ -55,22 +59,19 @@ export class LoginComponent {
       };
       this.authService.login(requestBody).subscribe({
         next: (data) => {
-          console.log(data);
-          const authState: AuthState = {
-            token: data.token,
-            email: data.email,
-            name: data.name,
-            tokenExpiration: data.tokenExpiration,
-            refreshToken: '',
-            refreshTokenExpiration: data.refreshTokenExpiration,
-          };
-          this.store.dispatch(setAuthAction({ auth: authState }));
-          this.store.dispatch(setUserLoggedInAction({ userLoggedIn: true }));
-          this.router.navigateByUrl('/admin/home');
+          setTimeout(() => {
+            this.router.navigateByUrl('/admin');
+          }, 2000);
+          
         },
-        error(err) {
+        error: (err: HttpErrorResponse) => {
           console.log(err);
-          alert(err);
+          this.store.dispatch(
+            setSnackBarContentAction({
+              content: err.error['Message'],
+              duration: 7,
+            })
+          );
         },
       });
     }

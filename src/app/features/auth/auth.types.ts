@@ -31,3 +31,10 @@ export interface SignupResponse {
   refreshToken: string;
   refreshTokenExpiration: Date;
 }
+
+export interface RefreshTokenResponse {
+  token: string;
+  email: string;
+  name: string;
+  tokenExpiration: Date;
+}

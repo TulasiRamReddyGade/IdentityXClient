@@ -17,3 +17,23 @@ export const navbarPropertiesSelector = createSelector(
     };
   }
 );
+
+export const snackBarSelector = createSelector(
+  appstateFeatureSeletor,
+  (state) => {
+    return {
+      snackBarContent: state.snackBarContent,
+      snackBarDuration: state.snackBarDuration,
+    };
+  }
+);
+
+export const loadinSpinnerSelector = createSelector(
+  appstateFeatureSeletor,
+  (state) => {
+    return {
+      message: state.loadingSpinnerMessage,
+      loadingSpinner: state.displayLoadingSpinner,
+    };
+  }
+);

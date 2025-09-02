@@ -14,3 +14,7 @@ app-root {
   flex-direction: column;
   height: 100vh;
 }
+.custom-snackbar {
+  background-color: #007fff !important; /* azure-like blue */
+  color: white !important; /* make text readable */
+}

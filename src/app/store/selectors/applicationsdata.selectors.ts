@@ -10,3 +10,9 @@ export const applicationsSelector = createSelector(
     return state;
   }
 );
+
+export const selectionApplicationById = (id: string) => {
+  return createSelector(applicationsDataFeatureSelector, (state) => {
+    return state.find((x) => x.id == id);
+  });
+};

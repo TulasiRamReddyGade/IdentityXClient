@@ -1,0 +1,24 @@
+import { Component, Inject } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import {
+  MAT_SNACK_BAR_DATA,
+  MatSnackBarRef,
+} from '@angular/material/snack-bar';
+import { FShortenPipe } from '../../../core/pipes/fshorten.pipe';
+
+@Component({
+  selector: 'app-snackbar',
+  imports: [MatButtonModule, FShortenPipe],
+  templateUrl: './snackbar.component.html',
+  styleUrl: './snackbar.component.scss',
+})
+export class SnackbarComponent {
+  constructor(
+    @Inject(MAT_SNACK_BAR_DATA) public data: any,
+    private snackBarRef: MatSnackBarRef<SnackbarComponent>
+  ) {}
+
+  close() {
+    this.snackBarRef.dismiss();
+  }
+}

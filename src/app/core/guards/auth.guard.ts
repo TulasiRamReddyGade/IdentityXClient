@@ -8,9 +8,10 @@ export const authGuard: CanActivateFn = (route, state): Observable<boolean> => {
   const store = inject(Store);
   const router = inject(Router);
   return store.select(userLoggedInSelector).pipe(
+    take(1),
     map((data) => {
       if (!data) {
-        router.navigateByUrl('/login');
+        router.createUrlTree(['/login']);
       }
       return data;
     })

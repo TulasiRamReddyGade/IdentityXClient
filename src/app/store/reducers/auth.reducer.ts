@@ -4,9 +4,7 @@ import { setAuthAction } from '../actions/auth.actions';
 
 const intialState: AuthState = {
   email: '',
-  name: 'Tulasi Ram Reddy Gade',
-  refreshToken: '',
-  refreshTokenExpiration: new Date(),
+  name: '',
   token: '',
   tokenExpiration: new Date(),
 };
@@ -18,8 +16,7 @@ export const authReducer = createReducer(
       ...state,
       email: auth.email,
       name: auth.name,
-      refreshToken: auth.refreshToken,
-      refreshTokenExpiration: auth.refreshTokenExpiration,
+
       token: auth.token,
       tokenExpiration: auth.tokenExpiration,
     };

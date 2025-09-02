@@ -35,7 +35,6 @@ export class SidenavComponent implements OnInit, OnDestroy {
       .subscribe((x) => {
         this.displaySideNav = x.displaySideNav;
         this.hideSideNav = x.hideSideNav;
-        console.log(x);
       });
     this.subsriptions.push(navbarPropertiesSubsription);
   }

@@ -1,0 +1,8 @@
+<!-- loading.component.html -->
+<div class="loading-overlay" *ngIf="isLoading">
+  <mat-progress-spinner
+    mode="indeterminate"
+    diameter="60"
+  ></mat-progress-spinner>
+  <p>{{ message | defaultvalue : "Loading ....." }}</p>
+</div>

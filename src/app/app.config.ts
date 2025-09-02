@@ -12,6 +12,7 @@ import { authReducer } from './store/reducers/auth.reducer';
 import { appReducer } from './store/reducers/app.reducer';
 import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 import { applicationDataReducer } from './store/reducers/applicationsdata.reducer';
+import { applicationRoleDataReducer } from './store/reducers/applicationsrole.reducer';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -23,6 +24,7 @@ export const appConfig: ApplicationConfig = {
       auth: authReducer,
       app: appReducer,
       applicationData: applicationDataReducer,
+      applicationRole: applicationRoleDataReducer,
     }),
     provideCharts(withDefaultRegisterables()),
   ],

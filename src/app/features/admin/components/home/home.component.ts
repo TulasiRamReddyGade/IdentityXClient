@@ -191,7 +191,6 @@ export class HomeComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     let authSub = this.store.select(authSelector).subscribe({
       next: (data) => {
-        console.log(data);
         this.authStateString = data;
       },
       error: (err) => {

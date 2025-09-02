@@ -7,3 +7,7 @@ export const authSelector = createSelector(
   authFeatureSelector,
   (state) => state
 );
+
+export const tokenSelector = createSelector(authFeatureSelector, (state)=>{
+  return state.token;
+})

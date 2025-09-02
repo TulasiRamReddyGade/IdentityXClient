@@ -15,6 +15,9 @@ import { AuthService } from '../../services/auth.service';
 import { Store } from '@ngrx/store';
 import { setAuthAction } from '../../../../store/actions/auth.actions';
 import { AuthState } from '../../../../store/app.state';
+import { Router } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
+import { setSnackBarContentAction } from '../../../../store/actions/app.action';
 
 @Component({
   selector: 'app-signup',
@@ -30,7 +33,11 @@ import { AuthState } from '../../../../store/app.state';
 export class SignupComponent {
   signupFormGroup!: FormGroup;
 
-  constructor(private authService: AuthService, private store: Store) {
+  constructor(
+    private authService: AuthService,
+    private store: Store,
+    private router: Router
+  ) {
     this.signupFormGroup = new FormGroup({
       name: new FormControl('', [Validators.required]),
       email: new FormControl('', [Validators.required, Validators.email]),
@@ -56,20 +63,17 @@ export class SignupComponent {
       };
       this.authService.signup(requestBody).subscribe({
         next: (result) => {
-          console.log(result);
-          const authState: AuthState = {
-            token: result.token,
-            email: result.email,
-            name: result.name,
-            tokenExpiration: result.tokenExpiration,
-            refreshToken: result.refreshToken,
-            refreshTokenExpiration: result.refreshTokenExpiration,
-          };
-          this.store.dispatch(setAuthAction({ auth: authState }));
+          //console.log(result);
+          this.router.navigateByUrl('/admin');
         },
-        error(err) {
-          console.error(err);
-          alert(err);
+        error: (err: HttpErrorResponse) => {
+          console.log(err);
+          this.store.dispatch(
+            setSnackBarContentAction({
+              content: err.error['Message'],
+              duration: 7,
+            })
+          );
         },
       });
     }

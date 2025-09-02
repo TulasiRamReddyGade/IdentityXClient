@@ -1,0 +1,18 @@
+<section class="applicationEditForm-section">
+  <div class="applicationEditForm-dev">
+    <form
+      class="applicationEditForm"
+      [formGroup]="editApplicationFormGroup"
+      (submit)="saveApplication()"
+    >
+      <mat-form-field>
+        <mat-label>Application Name</mat-label>
+        <input matInput type="text" formControlName="name" />
+      </mat-form-field>
+      <mat-slide-toggle class="example-margin" formControlName="isActive">
+        Application Status
+      </mat-slide-toggle>
+      <button mat-flat-button class="button-login" type="submit">Save</button>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,86 @@
+<section class="onboardapplication-section">
+  <mat-stepper #stepper>
+    <mat-step
+      [stepControl]="applicationFromGroup"
+      errorMessage="Application Name is required."
+    >
+      <form [formGroup]="applicationFromGroup">
+        <ng-template matStepLabel>Fill application name</ng-template>
+        <mat-form-field>
+          <mat-label>Application name</mat-label>
+          <input
+            matInput
+            placeholder="Ex. IdentityX"
+            formControlName="applicationName"
+            required
+          />
+        </mat-form-field>
+        <div>
+          <button mat-button matStepperNext>Done</button>
+        </div>
+      </form>
+    </mat-step>
+    <mat-step
+      [stepControl]="applicationRoleFormGroup"
+      errorMessage="At least one role is required"
+    >
+      <form [formGroup]="applicationRoleFormGroup">
+        <ng-template matStepLabel
+          >Define roles for your application</ng-template
+        >
+
+        <div formArrayName="roles">
+          <div *ngFor="let roleCtrl of roles.controls; let i = index">
+            <mat-form-field>
+              <mat-label>Role name</mat-label>
+              <input
+                matInput
+                placeholder="Ex. Admin"
+                [formControlName]="i"
+                required
+              />
+            </mat-form-field>
+            <button
+              mat-icon-button
+              color="warn"
+              (click)="removeRole(i)"
+              *ngIf="roles.length > 1"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <button mat-button color="primary" (click)="addRole()">
+          + Add Role
+        </button>
+
+        <div>
+          <button mat-button matStepperPrevious>Back</button>
+          <button mat-button matStepperNext>Next</button>
+        </div>
+      </form>
+    </mat-step>
+    <mat-step>
+      <ng-template matStepLabel>Review</ng-template>
+
+      <h3>Application Details</h3>
+      <p>
+        <strong>Application Name:</strong>
+        {{ applicationFromGroup.value.applicationName }}
+      </p>
+
+      <h3>Roles</h3>
+      <ul>
+        <li *ngFor="let role of roles.controls; let i = index">
+          {{ role.value }}
+        </li>
+      </ul>
+
+      <div>
+        <button mat-button matStepperPrevious>Back</button>
+        <button mat-button color="primary" (click)="onSubmit()">Submit</button>
+      </div>
+    </mat-step>
+  </mat-stepper>
+</section>

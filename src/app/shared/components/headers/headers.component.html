@@ -43,7 +43,7 @@
       </a>
     </mat-nav-list> -->
     <span class="example-spacer"></span>
-    <mat-icon matBadge="15">notifications</mat-icon>
+    <mat-icon matBadge="15" *ngIf="userLoggedIn">notifications</mat-icon>
     <div class="buttongroup" *ngIf="!userLoggedIn">
       <a mat-flat-button routerLink="/signup" target="_self">SignUp</a>
       <a mat-stroked-button routerLink="/login" target="_self">Login</a>
